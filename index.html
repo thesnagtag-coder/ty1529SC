@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>The Active Seniors Safety Check - SafeLife by The Snag Tag</title>
+<meta name="description" content="7 real checks from the SafeLife Active Seniors system. Free, about 5 minutes, no signup.">
+<style>
+:root{
+  --accent:#E11D48; --accent-dark:#BE123C; --accent-rgb:225,29,72;
+}
+body[data-mode="light"], body{
+  --bg:#F9F6F0; --surface:#FFFFFF; --surface-2:#EDE6D6; --tile:#F9F6F0;
+  --ink:#0D1B2A; --ink-mid:#3A4A5C; --ink-soft:#6B7A8D; --line:#E4DBC8;
+  --navy:#0D1B2A; --navy-2:#132335;
+  --safe:#15803D; --safe-bg:#E7F5EC;
+  --flag:#B45309; --flag-bg:#FDF1DF;
+}
+body[data-mode="dark"]{
+  --bg:#0B1420; --surface:#13202F; --surface-2:#1C2C3E; --tile:#0F1A28;
+  --ink:#EDF2F7; --ink-mid:#B7C4D1; --ink-soft:#8194A7; --line:#243549;
+  --navy:#0D1B2A; --navy-2:#0A1622;
+  --safe:#4ADE80; --safe-bg:#122A1C;
+  --flag:#FBBF6B; --flag-bg:#2E2311;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+}
+h1,h2,h3,h4{font-family:'Sora',Inter,sans-serif; margin:0}
+::selection{background:rgba(var(--accent-rgb),.35)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.topbar{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff;
+  padding:12px 18px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.topbar-left{display:flex; align-items:center; gap:10px}
+.topbar-logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;flex:none}
+.topbar-logo svg{width:18px;height:18px;stroke:#0D1B2A}
+.topbar-name{font-weight:700; font-size:16px; letter-spacing:-.2px}
+.topbar-name span{color:var(--accent)}
+.topbar-sub{font-size:11px; color:rgba(255,255,255,.6); font-weight:500}
+.topbar-tools{display:flex; gap:6px}
+.tool-btn{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16); color:#fff; border-radius:8px; padding:7px 10px; font-size:13px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:5px}
+.tool-btn:hover{background:rgba(255,255,255,.17)}
+
+.progress-wrap{position:sticky; top:56px; z-index:19; background:var(--bg); padding:10px 18px 8px; border-bottom:1px solid var(--line)}
+.progress-track{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; max-width:640px; margin:0 auto}
+.progress-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-dark)); border-radius:99px; transition:width .35s ease; width:0%}
+.progress-label{max-width:640px; margin:6px auto 0; font-size:12px; color:var(--ink-soft); font-weight:600; display:flex; justify-content:space-between}
+
+main{max-width:640px; margin:0 auto; padding:28px 20px 90px}
+.screen{display:none; animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+.hook-badge{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--flag); font-weight:700; font-size:12.5px; padding:5px 12px; border-radius:99px; margin-bottom:18px}
+.hook h1{font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.15; margin-bottom:14px}
+.hook h1 em{font-style:normal; color:var(--accent-dark)}
+body[data-mode="dark"] .hook h1 em{color:var(--accent)}
+.hook p.lede{font-size:1.05rem; color:var(--ink-mid); margin-bottom:22px}
+.hook-facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:26px}
+.hook-fact{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center}
+.hook-fact .n{font-family:'Sora',sans-serif; font-size:1.4rem; font-weight:700; color:var(--accent-dark)}
+body[data-mode="dark"] .hook-fact .n{color:var(--accent)}
+.hook-fact .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px; padding:15px 22px; font-size:16px; font-weight:700; cursor:pointer;
+  border:none; width:100%; text-align:center;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#fff; box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:10px 16px; font-size:14px; width:auto}
+.hint-row{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); justify-content:center}
+
+.choose-card{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:18px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s}
+.choose-card:hover{border-color:var(--accent)}
+.choose-card .cc-label{font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:3px}
+.choose-card .cc-range{font-size:13px; color:var(--ink-soft); font-weight:600}
+
+.zone-chip{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--ink-mid); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding:5px 11px; border-radius:99px; margin-bottom:16px}
+.zone-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-dark)}
+body[data-mode="dark"] .zone-chip .dot{background:var(--accent)}
+
+.check-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px 22px; box-shadow:0 2px 12px rgba(13,27,42,.06)}
+.check-card .verb{font-size:12.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px}
+body[data-mode="dark"] .check-card .verb{color:var(--accent)}
+.check-card h2{font-size:1.35rem; line-height:1.3; margin-bottom:10px}
+.check-card .prompt{font-size:1rem; color:var(--ink-mid); margin-bottom:20px}
+.check-card .prompt strong{color:var(--ink)}
+.opts{display:flex; flex-direction:column; gap:10px; margin-bottom:4px}
+.opt{
+  display:flex; align-items:center; gap:12px; background:var(--tile); border:1.5px solid var(--line);
+  border-radius:12px; padding:14px 16px; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink);
+  transition:border-color .15s, background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--line); flex:none; display:flex;align-items:center;justify-content:center; font-size:13px; font-weight:800; color:transparent}
+.opt.selected{border-color:var(--accent-dark)}
+body[data-mode="dark"] .opt.selected{border-color:var(--accent)}
+.opt.selected.safe{background:var(--safe-bg); border-color:var(--safe)}
+.opt.selected.safe .ic{border-color:var(--safe); color:var(--safe)}
+.opt.selected.flag{background:var(--flag-bg); border-color:var(--flag)}
+.opt.selected.flag .ic{border-color:var(--flag); color:var(--flag)}
+.change-hint{font-size:12.5px; color:var(--ink-soft); margin:10px 0 0}
+
+.reveal{margin-top:18px; border-radius:12px; padding:16px 18px; border-left:4px solid var(--accent-dark); background:var(--surface-2); display:none}
+body[data-mode="dark"] .reveal{border-left-color:var(--accent)}
+.reveal.show{display:block; animation:fade .3s ease}
+.reveal .rk{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px}
+body[data-mode="dark"] .reveal .rk{color:var(--accent)}
+.reveal.good{border-left-color:var(--safe); background:var(--safe-bg)}
+.reveal.good .rk{color:var(--safe)}
+.reveal.bad{border-left-color:var(--flag); background:var(--flag-bg)}
+.reveal.bad .rk{color:var(--flag)}
+.reveal p{margin:0 0 8px; font-size:14.5px; color:var(--ink-mid)}
+.reveal p:last-child{margin-bottom:0}
+.reveal .src{font-size:12.5px; color:var(--ink-soft); font-style:italic}
+
+.nav-row{display:flex; gap:10px; margin-top:22px}
+.nav-row .btn{flex:1}
+.nav-back{background:transparent; color:var(--ink-soft); border:none; font-size:13px; font-weight:600; cursor:pointer; padding:8px; margin-top:10px; width:100%; text-align:center}
+
+.result-head{text-align:center; margin-bottom:24px}
+.result-head .kicker{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft)}
+.result-head h1{font-size:1.8rem; margin:8px 0 4px}
+.result-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 26px}
+.rstat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 8px; text-align:center}
+.rstat .n{font-family:'Sora',sans-serif; font-size:1.9rem; font-weight:700}
+.rstat.total .n{color:var(--ink)}
+.rstat.safe .n{color:var(--safe)}
+.rstat.flag .n{color:var(--flag)}
+.rstat .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+
+.zone-bars{display:flex; flex-direction:column; gap:10px; margin-bottom:26px}
+.zbar-row{display:flex; align-items:center; gap:10px}
+.zbar-label{width:132px; flex:none; font-size:12.5px; font-weight:600; color:var(--ink-mid); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.zbar-track{flex:1; height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden}
+.zbar-fill{height:100%; border-radius:99px; background:var(--safe)}
+.zbar-fill.partial{background:var(--flag)}
+.zbar-count{width:38px; flex:none; text-align:right; font-size:12.5px; font-weight:700; color:var(--ink-soft)}
+
+.section-h{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:26px 0 12px}
+.finding{display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:none}
+.finding .fic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.finding.flag .fic{background:var(--flag-bg); color:var(--flag)}
+.finding.safe .fic{background:var(--safe-bg); color:var(--safe)}
+.finding .ft{font-weight:700; font-size:14.5px; margin-bottom:2px}
+.finding .fd{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+
+.quickwin{background:var(--surface); border:1.5px solid var(--accent-dark); border-radius:16px; padding:20px; margin:8px 0 26px}
+body[data-mode="dark"] .quickwin{border-color:var(--accent)}
+.quickwin .qk{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:8px}
+body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
+.quickwin h3{font-size:1.1rem; margin-bottom:8px}
+.quickwin p{font-size:14.5px; color:var(--ink-mid); margin:0}
+
+.bridge{background:linear-gradient(160deg,var(--navy),var(--navy-2)); color:#fff; border-radius:18px; padding:26px 22px; margin:10px 0 20px}
+.bridge .bk{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent)}
+.bridge h3{font-size:1.4rem; margin:8px 0 12px; line-height:1.3}
+.bridge p{font-size:14.5px; color:rgba(255,255,255,.82); margin:0 0 14px}
+.bridge .still{background:rgba(255,255,255,.07); border-radius:12px; padding:14px 16px; margin:14px 0}
+.bridge .still h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:rgba(255,255,255,.55); margin-bottom:8px}
+.bridge .still ul{margin:0; padding-left:18px; font-size:13.5px; color:rgba(255,255,255,.85)}
+.bridge .still li{margin-bottom:5px}
+.bridge .btn-primary{margin-top:6px}
+.bridge .note{font-size:11.5px; color:rgba(255,255,255,.45); margin-top:10px; text-align:center}
+
+.restart-row{text-align:center; margin-top:8px}
+.restart-row button{background:none; border:none; color:var(--ink-soft); font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer}
+
+.disclaimer{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:30px; padding-top:18px; border-top:1px solid var(--line); line-height:1.6}
+</style>
+</head>
+<body data-mode="light">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6.8 20.5v-3.2a5.2 5.2 0 0 1 10.4 0v3.2"/></svg></span>
+    <div>
+      <div class="topbar-name">Safe<span>Life</span></div>
+      <div class="topbar-sub">by The Snag Tag &middot; Active Seniors Safety Check</div>
+    </div>
+  </div>
+  <div class="topbar-tools">
+    <button class="tool-btn" id="modeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</div>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label"><span id="progressText">Check 1</span><span id="progressPct">0%</span></div>
+</div>
+
+<main>
+
+  <section class="screen active" id="screen-hook">
+    <div class="hook">
+      <span class="hook-badge">🌿 For ages 65 to 79, or their family</span>
+      <h1>Still active, still independent. <em>Let's keep it that way.</em></h1>
+      <p class="lede">Real checks, pulled from The Snag Tag's own SafeLife Active Seniors system. No signup, no fear-mongering - just a fast, honest look at today.</p>
+      <div class="hook-facts">
+        <div class="hook-fact"><div class="n">7</div><div class="t">real checks</div></div>
+        <div class="hook-fact"><div class="n">~5</div><div class="t">minutes</div></div>
+        <div class="hook-fact"><div class="n">Free</div><div class="t">to start</div></div>
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button">Start the Check &rarr;</button>
+      <div class="hint-row">Free. No account. Your answers stay on this device.</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-check">
+    <span class="zone-chip"><span class="dot"></span><span id="chkZone">Zone</span></span>
+    <div class="check-card">
+      <div class="verb" id="chkVerb">Check</div>
+      <h2 id="chkTitle"></h2>
+      <p class="prompt" id="chkPrompt"></p>
+      <div class="opts" id="chkOpts"></div>
+      <p class="change-hint">Pick either one - you can change your answer any time before you move on.</p>
+      <div class="reveal" id="chkReveal">
+        <div class="rk" id="revealKicker">Here's what actually matters</div>
+        <p id="revealWhy"></p>
+        <p id="revealHow"></p>
+        <p class="src" id="revealSrc"></p>
+      </div>
+      <div class="nav-row" id="chkNavRow" style="display:none">
+        <button class="btn btn-primary" id="chkNextBtn" type="button">Next check &rarr;</button>
+      </div>
+    </div>
+    <button class="nav-back" id="chkBackBtn" type="button">&larr; back</button>
+    <button class="nav-back" id="chkRestartBtn" type="button" style="opacity:.65">Start this check over</button>
+  </section>
+
+  <section class="screen" id="screen-result">
+    <div class="result-head">
+      <div class="kicker">Your Active Seniors Safety Check</div>
+      <h1 id="resultHeadline">Here's what you found</h1>
+    </div>
+
+    <div class="result-stats">
+      <div class="rstat total"><div class="n" id="statTotal">0</div><div class="t">checked today</div></div>
+      <div class="rstat safe"><div class="n" id="statSafe">0</div><div class="t">already sorted</div></div>
+      <div class="rstat flag"><div class="n" id="statFlag">0</div><div class="t">need attention</div></div>
+    </div>
+
+    <div class="zone-bars" id="zoneBars"></div>
+
+    <div class="section-h">What to check today</div>
+    <div id="findingsFlag"></div>
+
+    <div class="section-h">Already sorted</div>
+    <div id="findingsSafe"></div>
+
+    <div class="quickwin" id="quickwin">
+      <div class="qk">&#9889; Quick win - do this now, free</div>
+      <h3 id="qwTitle"></h3>
+      <p id="qwBody"></p>
+    </div>
+
+    <div class="bridge">
+      <div class="bk">The complete system</div>
+      <h3 id="bridgeHeadline">You found the gaps. Here's what closes them.</h3>
+      <p id="bridgeBody"></p>
+      <div class="still" id="bridgeStill">
+        <h4>Today's check opened part of the picture. Here's what's still closed:</h4>
+        <ul id="bridgeStillList"></ul>
+      </div>
+      <a class="btn btn-primary" id="proBtn" href="#" target="_blank" rel="noopener">Get the complete PRO system &rarr;</a>
+      <div class="note">One-time purchase. Any device, no subscription.</div>
+      <button class="btn btn-ghost" id="saveResultsBtn" type="button" style="margin-top:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff">Not ready yet? Save my results instead &rarr;</button>
+      <div class="note">Downloads a copy of exactly what you found today, free, no email needed. Nothing here disappears - but nothing reminds you either, so keep it somewhere you'll see it.</div>
+    </div>
+
+    <div class="restart-row"><button id="restartBtn" type="button">&#8634; Start the check again</button></div>
+
+    <div class="restart-row" style="margin-top:14px"><a href="https://thesnagtag.com/" style="color:var(--ink-soft);font-size:13px;font-weight:600">More free checks at thesnagtag.com</a></div>
+
+    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice. Always use your own judgement and consult a doctor or qualified care professional for concerns specific to your situation.</div>
+  </section>
+
+</main>
+
+<script>
+const PRODUCTS = {
+  "activeseniors": {
+    "label": "Active Seniors",
+    "ageRange": "65 to 79 years",
+    "accent": "#E11D48",
+    "accentDark": "#BE123C",
+    "heroTitle": "Active Seniors Safety - 65 to 79 Years",
+    "gumroadUrl": "https://snagtag.gumroad.com/l/ActiveSeniors_PRO",
+    "checks": [
+      {
+        "zone": "Home Safety & Falls Prevention",
+        "verb": "Check Your Grab Bars",
+        "title": "Would Your Bathroom Grab Bars Actually Hold Your Weight?",
+        "prompt": "A grab bar that isn't screwed into a wall stud is a hazard disguised as a safety feature - <strong>a towel rail is never a substitute</strong>.",
+        "yes": "Properly installed",
+        "no": "Not sure / need to check",
+        "why": "The bathroom is the single most common room for a serious fall at home because wet, hard, unforgiving surfaces combine with the repeated need to lower and raise the body, and a grab bar rated to hold real body weight - not a towel rail or soap-dish mistaken for one - is one of the highest-value safety installations available.",
+        "how": "Have grab bars professionally fitted, screwed into wall studs or solid blocking rather than tile or plasterboard alone, positioned where you naturally reach when entering, standing in, and leaving the bath or shower, and beside the toilet for sitting and standing. Never substitute a towel rail, which is not designed to bear sudden body weight.",
+        "standard": "Grab bars rated to withstand a load of at least 1.3kN (roughly 130kg / 290 lb), fixed into studs or blocking rather than tile alone, positioned at a comfortable pull-up height of approximately 800-900mm (31-35 in) above the floor.",
+        "tip": "If you would not trust a fitting to hold your full weight in a sudden, hard pull, it is not a grab bar yet - have it properly assessed and fitted, not approximated.",
+        "src": "Source: SafeLife Active Seniors PRO, AS04 - Bathroom Grab Bar Installation and Load Rating"
+      },
+      {
+        "zone": "Home Safety & Falls Prevention",
+        "verb": "Practice Getting Up",
+        "title": "If You Fell Right Now, Do You Know How to Get Up Safely?",
+        "prompt": "Rushing straight back up after a fall - before checking for injury - can turn a minor fall into a serious one; <strong>a practiced technique changes the outcome</strong>.",
+        "yes": "I've practiced this",
+        "no": "Never practiced it",
+        "why": "The instinctive reaction after a fall is often embarrassment and a rush to get straight back up, but doing so without first checking for injury can turn a minor fall into a serious one, and knowing a safe, paced technique in advance - rather than improvising in the moment - measurably improves the outcome.",
+        "how": "Practise, while not injured, a safe way to get up: roll onto your side, move to hands and knees, crawl to a sturdy piece of furniture, and use it to bring one foot flat on the floor before rising slowly. After any real fall, pause first to check for pain, dizziness or injury before attempting to move, and use an alert pendant or phone to call for help if getting up does not feel safe.",
+        "standard": "A getting-up technique practised at least once while not injured; a clear personal rule to pause and check for injury before attempting to rise after any fall; an alert method within reach at all times as a fallback.",
+        "tip": "Practise the roll-to-hands-and-knees technique once this week, on a soft surface, while completely unhurt - a technique your body already knows is far more reliable than one improvised for the first time after a real fall.",
+        "src": "Source: SafeLife Active Seniors PRO, AS13 - Knowing How to Get Up Safely After a Fall"
+      },
+      {
+        "zone": "Health Management & Medication Safety",
+        "verb": "Learn the FAST Check",
+        "title": "Would You Recognize a Stroke in Time to Act?",
+        "prompt": "Waiting to see if a symptom passes can cost the exact minutes that matter most; <strong>face, arm, speech, time</strong> is the check worth knowing by heart.",
+        "yes": "I know the signs",
+        "no": "I'd need to look it up",
+        "why": "The instinct to \"wait and see\" grows stronger with age, partly from long experience of minor symptoms resolving on their own, but for genuine emergencies like stroke, faster recognition and treatment directly changes outcomes, and hesitation specifically because a symptom is assumed to be age-related can cost critical time.",
+        "how": "Learn a simple stroke-recognition check - face drooping on one side, arm weakness, slurred or strange speech - and treat any one of these as an emergency requiring an immediate call for emergency help, noting the time it started. Learn the common signs of a heart attack, including chest pressure, breathlessness, and pain spreading to the arm, jaw or back, which can also present more subtly than expected, and do not wait to see if a serious symptom passes on its own.",
+        "standard": "A stroke-recognition check (face, arm, speech, time) known and ready to use; any sudden face, arm or speech change treated as an emergency call, not a wait-and-see situation; common heart attack warning signs known in advance rather than looked up during an actual event.",
+        "tip": "Save the words \"face, arm, speech, time\" somewhere you will actually see them - in an emergency, a simple, memorised check is far more useful than trying to reason it out under stress.",
+        "src": "Source: SafeLife Active Seniors PRO, AS27 - Recognising Symptoms That Need Urgent Medical Attention"
+      },
+      {
+        "zone": "Financial Security & Scam Protection",
+        "verb": "Know the Warning Signs",
+        "title": "Could Someone You Trust Be Quietly Taking Advantage of You?",
+        "prompt": "Exploitation by someone known and trusted is more common than exploitation by strangers, and protecting your independence is <strong>never disloyal</strong>.",
+        "yes": "I stay alert to this",
+        "no": "Never thought about it",
+        "why": "Financial exploitation by someone known personally is significantly more common than scams by strangers, and it can be genuinely difficult to recognise or act on precisely because it involves a relationship built on trust - but protecting your own financial independence is not disloyal, and warning signs deserve calm, serious attention rather than being dismissed out of discomfort.",
+        "how": "Stay alert to warning signs such as unexplained withdrawals, sudden changes to a will or accounts you did not initiate, new \"friends\" who quickly become involved in your finances, or a growing reluctance to let you speak with other family or professionals alone. If something feels wrong, speak with an independent professional - a lawyer, doctor, or your bank - separately from the person involved, without needing to make a formal accusation first.",
+        "standard": "Any unexplained financial change discussed with an independent professional, separate from the person involved; regular, unpressured access maintained to your own bank, legal and medical contacts; at least one trusted outside contact who is not involved in your day-to-day finances.",
+        "tip": "Keep at least one financial or legal contact who is completely independent of your everyday helpers - having somewhere neutral to ask a quiet question is protective, whether or not anything is ever actually wrong.",
+        "src": "Source: SafeLife Active Seniors PRO, AS40 - Recognising Signs of Financial Exploitation by Someone You Know"
+      },
+      {
+        "zone": "Staying Active & Independent",
+        "verb": "Self-Check Your Driving",
+        "title": "Have You Honestly Checked In on Your Own Driving Lately?",
+        "prompt": "Vision, reaction time and comfort with tricky driving situations can change gradually enough to go unnoticed; <strong>an honest, private check-in keeps you confident, not judged</strong>.",
+        "yes": "Yes, I check in regularly",
+        "no": "Haven't done this",
+        "why": "Vision, reaction time and comfort with complex driving situations can all change gradually enough to go unnoticed day to day, and a regular, confidential self-check is a way to stay genuinely confident in your own driving - not a judgement on your capability, but the same kind of proactive self-check you would apply to any other skill that matters to your independence.",
+        "how": "Periodically and honestly ask yourself specific questions: has night driving started to feel more difficult, do you feel less comfortable in heavy traffic or complex junctions than you used to, has anyone close to you gently mentioned a concern? Keep vision and hearing checks current, since both directly affect driving safety. Treat any consistent \"yes\" as useful information, not a verdict.",
+        "standard": "A personal, honest driving self-check completed at least annually; current vision and hearing test results factored into that self-check; specific situations (night, complex junctions, heavy traffic) individually considered rather than judged only in general terms.",
+        "tip": "Ask yourself specifically about night driving, motorway merging, and busy junctions rather than \"am I still a good driver?\" - specific questions give far more useful answers than a general one.",
+        "src": "Source: SafeLife Active Seniors PRO, AS47 - Confidential Self-Assessment of Driving Fitness"
+      },
+      {
+        "zone": "Social Connection & Mental Wellbeing",
+        "verb": "Recognize the Signs",
+        "title": "Could Low Mood Be Something More Than 'Just Getting Older'?",
+        "prompt": "Depression in later life often shows up as fatigue or physical complaints rather than sadness, and <strong>it's a treatable condition, not an inevitable part of aging</strong>.",
+        "yes": "I know the signs",
+        "no": "Never considered this",
+        "why": "Depression in later life is significantly under-recognised and under-treated compared with other age groups, partly because it often presents as physical symptoms, fatigue, or a general loss of interest rather than the sadness people expect to see, and partly because both the person affected and those around them can mistake it for a normal, unavoidable part of getting older when it is, in fact, a genuine and treatable medical condition.",
+        "how": "Learn the recognised signs - persistent low mood, loss of interest in previously enjoyed activities, changes in sleep or appetite, unexplained fatigue, difficulty concentrating, feelings of worthlessness or hopelessness - and take any of these seriously if they last two weeks or more, in yourself or someone close to you. Speak to a doctor promptly rather than waiting for it to pass, and know that effective treatment is available. If you or someone you know expresses hopelessness or talks about not wanting to go on, treat it as urgent: contact a doctor, a crisis support line, or emergency services straight away.",
+        "standard": "Persistent low mood, loss of interest, or the warning signs above lasting two weeks or more discussed with a doctor promptly, rather than assumed to be a normal, unavoidable part of this life stage; any expression of hopelessness treated as an immediate reason to seek urgent professional help, with a crisis line saved in your cheat sheet.",
+        "tip": "If you would take two weeks of an unexplained physical symptom seriously enough to see a doctor, apply that same standard to two weeks of low mood, in yourself or someone you care about - it deserves exactly the same response.",
+        "src": "Source: SafeLife Active Seniors PRO, AS59 - Recognising Depression in Later Life - Often Under-Reported"
+      },
+      {
+        "zone": "Technology, Travel & Grandparenting Safety",
+        "verb": "Watch Kids Near Water",
+        "title": "When Grandchildren Visit, Is Someone Always Within Arm's Reach of the Water?",
+        "prompt": "A young child can drown silently in seconds - far less time than it takes to answer the phone - so <strong>arm's-reach supervision has to be constant, not assumed</strong>.",
+        "yes": "Always arm's reach",
+        "no": "Not always sure",
+        "why": "Young children can drown silently and quickly in a small amount of water, in far less time than it takes to answer a phone or step away \"just for a second,\" and this risk does not reduce because the supervising adult is experienced or has raised children of their own - it depends entirely on continuous, direct attention in the moment.",
+        "how": "Maintain arm's-reach supervision of any child near water at all times, with no distractions such as a phone call or conversation that pulls full attention away, even briefly. If supervision must be handed off, do so explicitly to another named adult, never leaving water supervision as an assumption.",
+        "standard": "Arm's-reach, distraction-free supervision maintained for any child near water at all times; supervision handoffs made explicitly to a specific adult, never left ambiguous; garden ponds or water features secured or drained when young children are expected.",
+        "tip": "If you must step away from a child in water even briefly, take the child with you or hand over supervision explicitly to someone else first - never assume \"just a few seconds\" is safe.",
+        "src": "Source: SafeLife Active Seniors PRO, AS81 - Water Safety Supervision When Grandchildren Are in Your Care"
+      }
+    ]
+  }
+};
+const BRIDGE_STILL = {
+  "activeseniors": [
+    "<strong>Staying Active &amp; Independent</strong> beyond driving - travel safety, exercise adaptations and hobbies.",
+    "Plus 77 more checks across all zones - pension/scam protection, home modifications and more."
+  ]
+};
+const BEHAVIOUR_FIRST = {
+  "activeseniors": [
+    0,
+    1,
+    2,
+    5
+  ]
+};
+
+const STORE_KEY = 'snagtag-ty1529SC-check';
+let state = { idx:0, answers:[], started:false, product:null };
+let CHECKS = [];
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.answers)) state = s; }
+  }catch(e){}
+  if(state.product && PRODUCTS[state.product]) CHECKS = PRODUCTS[state.product].checks;
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function hexToRgbStr(hex){
+  hex = hex.replace('#','');
+  const r = parseInt(hex.substring(0,2),16), g = parseInt(hex.substring(2,4),16), b = parseInt(hex.substring(4,6),16);
+  return r+','+g+','+b;
+}
+function applyProductTheme(key){
+  const p = PRODUCTS[key];
+  document.documentElement.style.setProperty('--accent', p.accent);
+  document.documentElement.style.setProperty('--accent-dark', p.accentDark);
+  document.documentElement.style.setProperty('--accent-rgb', hexToRgbStr(p.accent));
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('progressWrap').style.display = (id==='screen-check') ? 'block' : 'none';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+const PRODUCT_KEY = 'activeseniors';
+function startCheck(){
+  state = { idx:0, answers:[], started:true, product:PRODUCT_KEY };
+  CHECKS = PRODUCTS[PRODUCT_KEY].checks;
+  saveState();
+  renderCheck(); show('screen-check');
+}
+
+function renderCheck(){
+  const i = state.idx;
+  const c = CHECKS[i];
+  document.getElementById('chkZone').textContent = c.zone;
+  document.getElementById('chkVerb').textContent = c.verb;
+  document.getElementById('chkTitle').textContent = c.title;
+  document.getElementById('chkPrompt').innerHTML = c.prompt;
+  document.getElementById('progressText').textContent = 'Check ' + (i+1) + ' of ' + CHECKS.length;
+  document.getElementById('progressPct').textContent = Math.round(((i)/CHECKS.length)*100) + '%';
+  document.getElementById('progressFill').style.width = ((i)/CHECKS.length*100) + '%';
+
+  const opts = document.getElementById('chkOpts');
+  opts.innerHTML = '';
+  const answered = state.answers[i] !== undefined && state.answers[i] !== null;
+
+  [['yes', c.yes, true], ['no', c.no, false]].forEach(([key,label,isSafe])=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    const isSelected = answered && state.answers[i] === isSafe;
+    div.innerHTML = '<span class="ic">'+(isSelected ? '\u2713' : '')+'</span><span>'+label+'</span>';
+    if(isSelected) div.classList.add('selected', isSafe ? 'safe':'flag');
+    div.addEventListener('click', ()=>{
+      state.answers[i] = isSafe;
+      saveState();
+      renderCheck();
+      applyReveal(c, isSafe);
+      document.getElementById('chkNavRow').style.display = 'flex';
+      document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results \u2192' : 'Next check \u2192';
+    });
+    opts.appendChild(div);
+  });
+
+  const rv = document.getElementById('chkReveal');
+  if(answered){
+    applyReveal(c, state.answers[i]);
+    document.getElementById('chkNavRow').style.display = 'flex';
+    document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results \u2192' : 'Next check \u2192';
+  } else {
+    rv.classList.remove('show');
+    document.getElementById('chkNavRow').style.display = 'none';
+  }
+  document.getElementById('chkBackBtn').style.visibility = (i===0) ? 'hidden' : 'visible';
+}
+
+function applyReveal(c, isSafe){
+  const rv = document.getElementById('chkReveal');
+  rv.classList.add('show');
+  rv.classList.toggle('good', !!isSafe);
+  rv.classList.toggle('bad', !isSafe);
+  const kicker = document.getElementById('revealKicker');
+  const line1 = document.getElementById('revealWhy');
+  const line2 = document.getElementById('revealHow');
+  if(isSafe){
+    kicker.textContent = '\u2713 Good - that\'s sorted';
+    line1.textContent = 'That matches the standard: ' + c.standard;
+    line2.textContent = c.tip;
+  } else {
+    kicker.textContent = '\u26A0 Worth fixing - here\'s why';
+    line1.textContent = c.why;
+    line2.textContent = c.how;
+  }
+  document.getElementById('revealSrc').textContent = c.src;
+}
+
+document.getElementById('chkNextBtn').addEventListener('click', ()=>{
+  if(state.idx < CHECKS.length-1){
+    state.idx++; saveState(); renderCheck(); show('screen-check');
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    renderResult(); show('screen-result');
+  }
+});
+document.getElementById('chkBackBtn').addEventListener('click', ()=>{
+  if(state.idx>0){ state.idx--; saveState(); renderCheck(); show('screen-check'); }
+});
+document.getElementById('chkRestartBtn').addEventListener('click', startCheck);
+
+document.getElementById('startBtn').addEventListener('click', startCheck);
+document.getElementById('restartBtn').addEventListener('click', startCheck);
+
+document.getElementById('saveResultsBtn').addEventListener('click', ()=>{
+  const p = PRODUCTS[state.product];
+  const safeItems = CHECKS.filter((c,i)=>state.answers[i]===true);
+  const flagItems = CHECKS.filter((c,i)=>state.answers[i]===false);
+  const dateStr = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
+  const rowsFlag = flagItems.map(c=>'<div class="row flag"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.how+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing flagged - every check today was already sorted.</p>';
+  const rowsSafe = safeItems.map(c=>'<div class="row safe"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.tip+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing marked sorted yet.</p>';
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>My Results - '+dateStr+'</title>'
+    + '<style>body{font-family:-apple-system,Inter,sans-serif;background:#F9F6F0;color:#0D1B2A;max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}'
+    + 'h1{font-family:Sora,sans-serif;font-size:1.5rem;margin:0 0 4px}p.sub{color:#6B7A8D;margin:0 0 26px;font-size:14px}'
+    + 'h2{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#6B7A8D;margin:26px 0 10px}'
+    + '.row{border-left:4px solid '+p.accent+';background:#fff;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px}'
+    + '.row.safe{border-left-color:#15803D}.row.flag{border-left-color:#B45309}'
+    + '.row strong{display:block;font-size:14.5px;margin-bottom:3px}.row span{font-size:13.5px;color:#3A4A5C}'
+    + '.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,'+p.accent+','+p.accentDark+');color:#fff;font-weight:700;padding:13px 20px;border-radius:10px;text-decoration:none}'
+    + 'footer{margin-top:30px;padding-top:16px;border-top:1px solid #EDE6D6;font-size:11.5px;color:#8194A7}</style></head><body>'
+    + '<h1>My ' + p.label + ' Safety Check</h1><p class="sub">Saved '+dateStr+' &middot; SafeLife by The Snag Tag</p>'
+    + '<h2>Check today</h2>' + rowsFlag
+    + '<h2>Already sorted</h2>' + rowsSafe
+    + '<a class="cta" href="'+p.gumroadUrl+'" target="_blank" rel="noopener">Get SafeLife '+p.label+' PRO &rarr;</a>'
+    + '<footer>This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice. Saved locally to your device; nothing was sent anywhere.</footer>'
+    + '</body></html>';
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'activeseniors-safety-check-results.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+});
+
+function renderResult(){
+  const p = PRODUCTS[state.product];
+  const total = CHECKS.length;
+  const safeCount = state.answers.filter(a=>a===true).length;
+  const flagCount = state.answers.filter(a=>a===false).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSafe').textContent = safeCount;
+  document.getElementById('statFlag').textContent = flagCount;
+
+  document.getElementById('resultHeadline').textContent =
+    flagCount === 0 ? total + ' for ' + total + ' - genuinely well done' :
+    flagCount <= 2 ? 'Close. A couple of things to sort today' :
+    'You just found real gaps';
+
+  const zones = {};
+  CHECKS.forEach((c,i)=>{
+    if(!zones[c.zone]) zones[c.zone] = {safe:0,total:0};
+    zones[c.zone].total++;
+    if(state.answers[i]===true) zones[c.zone].safe++;
+  });
+  const zb = document.getElementById('zoneBars');
+  zb.innerHTML = '';
+  Object.keys(zones).forEach(z=>{
+    const d = zones[z];
+    const pct = Math.round((d.safe/d.total)*100);
+    const row = document.createElement('div');
+    row.className = 'zbar-row';
+    row.innerHTML = '<div class="zbar-label">'+z+'</div><div class="zbar-track"><div class="zbar-fill'+(pct<100?' partial':'')+'" style="width:'+pct+'%"></div></div><div class="zbar-count">'+d.safe+'/'+d.total+'</div>';
+    zb.appendChild(row);
+  });
+
+  const flagWrap = document.getElementById('findingsFlag');
+  const safeWrap = document.getElementById('findingsSafe');
+  flagWrap.innerHTML = ''; safeWrap.innerHTML = '';
+  if(flagCount===0){
+    flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft)">Nothing flagged today - see the sorted list below.</p>';
+  }
+  CHECKS.forEach((c,i)=>{
+    const isSafe = state.answers[i]===true;
+    const div = document.createElement('div');
+    div.className = 'finding ' + (isSafe?'safe':'flag');
+    div.innerHTML = '<div class="fic">'+(isSafe?'\u2713':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted - keep it that way.' : c.how)+'</div></div>';
+    (isSafe ? safeWrap : flagWrap).appendChild(div);
+  });
+
+  const behaviourFirst = BEHAVIOUR_FIRST[state.product] || [];
+  let qwIndex = behaviourFirst.find(i => state.answers[i]===false);
+  if(qwIndex === undefined) qwIndex = CHECKS.findIndex((c,i)=>state.answers[i]===false);
+  if(qwIndex === undefined || qwIndex === -1) qwIndex = 0;
+  const qw = CHECKS[qwIndex];
+  document.getElementById('qwTitle').textContent = qw.title.replace(/\?$/,'');
+  document.getElementById('qwBody').textContent = qw.how;
+
+  const bridgeBody = flagCount === 0
+    ? 'You\'re sorted on all ' + total + ' of today\'s highest-stakes checks for the ' + p.label + ' stage. SafeLife ' + p.label + ' PRO covers many more checks across every zone - the quieter risks that don\'t announce themselves until something goes wrong.'
+    : 'Today\'s check found ' + flagCount + ' of the highest-stakes gaps for the ' + p.label + ' stage - the ones that cause real harm, not the small stuff. SafeLife ' + p.label + ' PRO is the complete system built to close every gap like these, not just the ones you saw today.';
+  document.getElementById('bridgeBody').textContent = bridgeBody;
+
+  const stillItems = BRIDGE_STILL[state.product] || [];
+  document.getElementById('bridgeStillList').innerHTML = stillItems.map(li=>'<li>'+li+'</li>').join('');
+
+  document.getElementById('proBtn').href = p.gumroadUrl;
+  document.getElementById('proBtn').textContent = 'Get SafeLife ' + p.label + ' PRO \u2192';
+}
+
+function applyMode(m){
+  document.body.setAttribute('data-mode', m);
+  document.getElementById('modeToggle').textContent = m==='dark' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+  try{ localStorage.setItem(STORE_KEY+'-mode', m); }catch(e){}
+}
+document.getElementById('modeToggle').addEventListener('click', ()=>{
+  applyMode(document.body.getAttribute('data-mode')==='dark' ? 'light' : 'dark');
+});
+(function initMode(){
+  let m = 'light';
+  try{
+    m = localStorage.getItem(STORE_KEY+'-mode') || 'light';
+  }catch(e){}
+  applyMode(m);
+})();
+
+loadState();
+applyProductTheme(PRODUCT_KEY);
+if(state.started && state.product && state.idx < CHECKS.length && !(state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined))){
+  renderCheck(); show('screen-check');
+} else if(state.started && state.product && state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined && a!==null)){
+  renderResult(); show('screen-result');
+}
+</script>
+</body>
+</html>
